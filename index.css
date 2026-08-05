@@ -1,0 +1,687 @@
+/* ==========================================================================
+   ASAD MOBILE & ONLINE WORK — Stylesheet
+   THEME: "Classic Gold" — a warm, premium gold-on-ivory / gold-on-charcoal look
+   ==========================================================================
+   HOW THE COLOR SYSTEM WORKS (read this first!)
+   --------------------------------------------------------------------------
+   Every color used anywhere in this file is stored once as a CSS
+   "variable" (also called a custom property) inside :root at the
+   top of this file. A variable looks like `--bg: #fdfaf6;` and is
+   used elsewhere like `background: var(--bg);`.
+
+   Why bother? Because it means every element just asks for "the
+   background color" or "the primary color" instead of a hard-coded
+   hex value. When dark mode kicks in (see the
+   `@media (prefers-color-scheme: dark)` block below), we simply
+   give those SAME variable names new values — every element that
+   uses var(--bg) automatically becomes dark, with zero extra code
+   and NO JavaScript.
+   ========================================================================== */
+
+:root{
+  /* ---- Core theme variables (the ones requested in the brief) ---- */
+  --bg:        #fdfaf6;   /* page background — warm ivory (light mode)   */
+  --text:      #2c2c2c;   /* main body text (light mode)                 */
+  --primary:   #d4af37;   /* GOLD — buttons, links, highlights           */
+  --secondary: #b8962e;   /* dark gold — gradients, hover states         */
+  --card:      #ffffff;   /* card / surface background (light mode)      */
+
+  /* ---- Supporting variables (derived from the palette above) ----
+     These aren't in the original list but keep the rest of the site
+     (borders, soft text, dark header panels) consistent with the
+     gold theme without repeating hex codes everywhere. */
+  --text-soft: #6b6b63;                     /* secondary/muted text        */
+  --border:    #e8ddc7;                     /* card & divider borders      */
+  --panel:     #201c12;                     /* deep bronze-black panel bg  */
+  --panel-2:   #14110b;                     /* darker shade of the panel   */
+  --on-primary:#2c2107;                     /* dark text placed ON gold    */
+  --primary-rgb: 212,175,55;                /* gold as r,g,b for rgba()    */
+
+  /* ---- Gold gradient used on every button ---- */
+  --gold-gradient: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+
+  /* ---- Shape & type tokens (theme independent) ---- */
+  --radius: 14px;
+  --font-display:'Poppins','Hind',sans-serif;
+  --font-body:'Hind','Poppins',sans-serif;
+  --shadow-soft: 0 2px 10px rgba(44,33,7,.12);
+  --shadow-lift: 0 10px 24px rgba(212,175,55,.35);
+}
+
+/* ==========================================================================
+   DARK MODE
+   --------------------------------------------------------------------------
+   This block only runs when the user's OS/browser is set to dark mode.
+   We re-declare the SAME variable names with dark-mode values. Nothing
+   else in this file needs to change — that's the whole trick of using
+   CSS variables for colors.
+   ========================================================================== */
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:        #121212;   /* near-black page background (dark mode)    */
+    --text:      #f5f5f5;   /* light, soft-white text (dark mode)        */
+    --primary:   #d4af37;   /* gold stays the same — it still pops       */
+    --secondary: #8c7a2a;   /* darker/muted gold for gradients & hover   */
+    --card:      #1e1e1e;   /* card background (dark mode)               */
+
+    --text-soft: #b7b3a5;
+    --border:    #3a3527;
+    --panel:     #0d0b07;   /* even darker panel for header/footer       */
+    --panel-2:   #060504;
+    --on-primary:#1a1305;
+    --shadow-soft: 0 2px 10px rgba(0,0,0,.45);
+    --shadow-lift: 0 12px 26px rgba(212,175,55,.3);
+  }
+}
+
+/* ==========================================================================
+   BASE / RESET
+   ========================================================================== */
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  background:var(--bg);        /* <-- body always reads the --bg variable */
+  color:var(--text);           /* <-- body text always reads --text       */
+  font-family:var(--font-body);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+.site{
+  background:var(--bg);
+  color:var(--text);
+  transition:background .25s ease, color .25s ease; /* smooth theme swap */
+}
+
+a{ color:inherit; }
+img,svg{ display:block; }
+
+:focus-visible{
+  outline:3px solid var(--primary);
+  outline-offset:2px;
+}
+
+.container{
+  max-width:1080px;
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* Screen-reader/keyboard-only element (used by the language switch) */
+.a11y-hidden{
+  position:absolute;
+  width:1px; height:1px;
+  padding:0; margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+
+/* ---------- Language toggle text swap (CSS-only, no JS) ---------- */
+.t-en{ display:none; }
+#lang-toggle:checked ~ .site .t-en{ display:inline; }
+#lang-toggle:checked ~ .site .t-hi{ display:none; }
+
+/* ==========================================================================
+   LAYOUT: TOP BAR
+   A slim dark "panel" strip that sits above the hero. Using --panel
+   (not --bg) keeps it a rich near-black in BOTH themes, which is what
+   makes the gold accents pop against it.
+   ========================================================================== */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:var(--panel);
+  color:#f5f0e0;
+  box-shadow:var(--shadow-soft);
+  transition:background .25s ease;
+}
+.topbar-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:14px 20px;
+  max-width:1080px;
+  margin:0 auto;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:var(--font-display);
+  font-weight:700;
+  letter-spacing:.5px;
+  font-size:1.05rem;
+  white-space:nowrap;
+}
+.brand-mark{
+  width:34px; height:34px;
+  border-radius:8px;
+  background:var(--gold-gradient);   /* gold gradient badge */
+  display:flex; align-items:center; justify-content:center;
+  color:var(--on-primary);
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:1.1rem;
+  flex-shrink:0;
+}
+.controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-left:auto;
+}
+
+/* Language toggle switch (label wired to hidden checkbox) */
+.lang-toggle{
+  position:relative;
+  display:flex;
+  align-items:center;
+  background:rgba(212,175,55,.12);
+  border:1px solid rgba(212,175,55,.3);
+  border-radius:999px;
+  padding:3px;
+  cursor:pointer;
+  flex-shrink:0;
+  user-select:none;
+}
+.lang-opt{
+  position:relative;
+  z-index:1;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:.72rem;
+  letter-spacing:.5px;
+  padding:6px 11px;
+  border-radius:999px;
+  color:#e7dcc0;
+  transition:color .15s ease;
+}
+.lang-thumb{
+  position:absolute;
+  top:3px; left:3px;
+  bottom:3px;
+  width:calc(50% - 3px);
+  background:var(--gold-gradient);
+  border-radius:999px;
+  transition:transform .2s ease;
+}
+.lang-toggle .lang-hi{ color:var(--on-primary); }
+#lang-toggle:checked ~ .site .lang-toggle .lang-thumb{ transform:translateX(100%); }
+#lang-toggle:checked ~ .site .lang-toggle .lang-hi{ color:#e7dcc0; }
+#lang-toggle:checked ~ .site .lang-toggle .lang-en{ color:var(--on-primary); }
+
+/* "Call Now" chip — small pill button, same gold treatment as .btn */
+.call-chip{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:var(--gold-gradient);
+  color:var(--on-primary);
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:.85rem;
+  padding:9px 14px;
+  border-radius:999px;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:filter .15s ease, transform .15s ease;
+}
+.call-chip:hover{ filter:brightness(1.1); transform:translateY(-1px); }
+.call-chip svg{ width:16px; height:16px; }
+
+/* ==========================================================================
+   LAYOUT: HERO
+   ========================================================================== */
+.hero{
+  background:
+    radial-gradient(circle at 85% -10%, rgba(212,175,55,.22), transparent 55%),
+    var(--panel);
+  color:#f5f0e0;
+  padding:60px 20px 68px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  /* thin gold "stitched" divider along the bottom of the hero */
+  content:"";
+  position:absolute;
+  left:0; right:0; bottom:0;
+  height:8px;
+  background:repeating-linear-gradient(90deg, var(--primary) 0 22px, transparent 22px 34px);
+  opacity:.85;
+}
+.hero-inner{
+  max-width:1080px;
+  margin:0 auto;
+  text-align:center;
+}
+.eyebrow{
+  display:inline-block;
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:.8rem;
+  letter-spacing:1.5px;
+  color:var(--primary);
+  border:1px solid rgba(212,175,55,.5);
+  border-radius:999px;
+  padding:7px 16px;
+  margin-bottom:24px;
+}
+.hero h1{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:clamp(2.2rem, 6vw, 3.4rem);
+  letter-spacing:1px;
+  line-height:1.1;
+}
+.hero h1 span{ color:var(--primary); }      /* "MOBILE" highlighted in gold */
+.hero-sub{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(1rem, 2.4vw, 1.25rem);
+  letter-spacing:2px;
+  color:#e2d8bd;
+  margin-top:12px;
+}
+.hero-tagline{
+  margin:24px auto 0;
+  max-width:560px;
+  font-size:1.05rem;
+  line-height:1.7;
+  color:#eee7d4;
+}
+.hero-actions{
+  margin-top:36px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  justify-content:center;
+}
+
+/* ==========================================================================
+   BUTTONS
+   --------------------------------------------------------------------------
+   .btn is the shared shape (padding, radius, spacing). The modifier
+   classes below (.btn-primary, .btn-ghost, .btn-map) only change color,
+   so every button keeps identical sizing and hover motion.
+
+   .btn-primary is the "premium gold" button: a gold gradient
+   background, bold display-font text, and a hover effect that makes
+   it brighten and lift slightly — a classic premium-UI feel.
+   ========================================================================== */
+.btn{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:.95rem;
+  padding:14px 26px;
+  border-radius:10px;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:transform .15s ease, box-shadow .15s ease, filter .15s ease, background .15s ease;
+}
+.btn-primary{
+  background:var(--gold-gradient);      /* gold → dark gold gradient */
+  color:var(--on-primary);
+  font-weight:800;                      /* bold text on gold buttons */
+  box-shadow:var(--shadow-lift);
+}
+.btn-primary:hover{
+  filter:brightness(1.08);              /* subtle brightness hover effect */
+  transform:translateY(-2px) scale(1.02);
+}
+.btn-ghost{
+  background:transparent;
+  color:#f5f0e0;
+  border:1.5px solid rgba(245,240,224,.35);
+}
+.btn-ghost:hover{
+  border-color:var(--primary);
+  color:var(--primary);
+  transform:translateY(-2px);
+}
+.btn-map{
+  background:rgba(212,175,55,.12);
+  color:var(--primary);
+  border:1.5px solid rgba(212,175,55,.4);
+}
+.btn-map:hover{
+  background:rgba(212,175,55,.22);
+  transform:translateY(-2px);
+}
+.btn svg{ width:18px; height:18px; }
+
+/* ==========================================================================
+   LAYOUT: SERVICES
+   ========================================================================== */
+.services{
+  padding:68px 20px 44px;
+}
+.section-head{
+  text-align:center;
+  max-width:640px;
+  margin:0 auto 48px;
+}
+.section-head h2{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(1.6rem, 4vw, 2.1rem);
+  color:var(--secondary);      /* headings use the darker gold for contrast */
+}
+.section-head p{
+  margin-top:12px;
+  color:var(--text-soft);
+  font-size:1rem;
+  line-height:1.6;
+}
+
+.category{
+  max-width:1080px;
+  margin:0 auto 50px;
+}
+.category-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+.category-icon{
+  width:42px; height:42px;
+  border-radius:10px;
+  background:var(--panel);
+  color:var(--primary);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.category-icon svg{ width:22px; height:22px; }
+.category-head h3{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.15rem;
+  color:var(--secondary);
+}
+/* NOTE: an old subtitle-span rule used to live here. It had no matching
+   markup anymore, but its `.category-head span` selector was still
+   catching the .t-hi/.t-en language spans nested inside h3, muting the
+   heading style AND breaking the language toggle for category titles.
+   Removed intentionally — do not re-add a bare `.category-head span`
+   selector; scope it to `.category-head > div > span` if a subtitle
+   line is ever brought back. */
+
+.ticket-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(190px, 1fr));
+  gap:16px;
+}
+
+/* Each service "ticket" is a small CARD — it uses --card for its
+   background so it automatically switches from white to dark grey
+   in dark mode, just like the brief asks. */
+.ticket{
+  position:relative;
+  background:var(--card);
+  border-radius:0 var(--radius) var(--radius) 0;
+  padding:18px 16px 18px 28px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:64px;
+  box-shadow:var(--shadow-soft);
+  border:1px solid var(--border);
+  border-left:none;
+  cursor:pointer;
+  overflow:hidden;
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
+}
+.ticket::before{
+  content:"";
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:10px;
+  background:repeating-linear-gradient(180deg, var(--bg) 0 6px, transparent 6px 12px), var(--primary);
+  border-radius:var(--radius) 0 0 var(--radius);
+}
+.ticket::after{
+  content:"";
+  position:absolute;
+  left:-6px; top:50%;
+  width:12px; height:12px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:50%;
+  transform:translateY(-50%);
+}
+.ticket .num{
+  position:relative;
+  z-index:1;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:.7rem;
+  color:var(--secondary);
+  background:rgba(var(--primary-rgb),.14);
+  border-radius:6px;
+  padding:3px 7px;
+  flex-shrink:0;
+  transition:transform .15s ease, background .15s ease, color .15s ease;
+}
+.ticket .label{
+  position:relative;
+  z-index:1;
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:.92rem;
+  color:var(--text);
+}
+.ticket:hover{
+  background:var(--panel);
+  transform:translateY(-5px) scale(1.02);
+  box-shadow:var(--shadow-lift);
+  border-color:var(--primary);
+}
+.ticket:hover .label{ color:#f5f0e0; }
+.ticket:hover .num{
+  background:var(--gold-gradient);
+  color:var(--on-primary);
+  transform:scale(1.08);
+}
+.ticket:active{
+  transform:translateY(-2px) scale(1.0);
+}
+
+/* ==========================================================================
+   LAYOUT: CONTACT
+   ========================================================================== */
+.contact{
+  background:var(--panel-2);
+  color:#f5f0e0;
+  padding:60px 20px;
+  text-align:center;
+  margin-top:24px;
+}
+.contact h2{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:1.7rem;
+  color:var(--primary);
+}
+.contact p.lead{
+  color:#d9cfae;
+  margin-top:10px;
+  font-size:.98rem;
+}
+.contact-cards{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  justify-content:center;
+  margin-top:32px;
+}
+.contact-card{
+  background:rgba(212,175,55,.08);
+  border:1px solid rgba(212,175,55,.22);
+  border-radius:var(--radius);
+  padding:20px 26px;
+  min-width:220px;
+  text-align:left;
+  text-decoration:none;
+  color:#f5f0e0;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  transition:background .15s ease, transform .15s ease;
+}
+.contact-card:hover{
+  background:var(--gold-gradient);
+  color:var(--on-primary);
+  transform:translateY(-2px);
+}
+.contact-card .icon{
+  width:44px; height:44px;
+  border-radius:50%;
+  background:var(--gold-gradient);
+  color:var(--on-primary);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.contact-card:hover .icon{ background:var(--panel-2); color:var(--primary); }
+.contact-card .icon svg{ width:20px; height:20px; }
+.contact-card .name{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:.95rem;
+}
+.contact-card .number{
+  font-size:1.05rem;
+  font-weight:600;
+  letter-spacing:.5px;
+  margin-top:2px;
+}
+
+/* Location banner — a big, obvious gold CTA */
+.location-banner{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  max-width:420px;
+  margin:24px auto 0;
+  background:var(--gold-gradient);
+  color:var(--on-primary);
+  border-radius:var(--radius);
+  padding:18px 24px;
+  text-align:left;
+  text-decoration:none;
+  box-shadow:var(--shadow-lift);
+  transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.location-banner:hover{
+  transform:translateY(-3px) scale(1.01);
+  filter:brightness(1.06);
+}
+.location-banner .icon{
+  width:46px; height:46px;
+  border-radius:50%;
+  background:var(--panel-2);
+  color:var(--primary);
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+}
+.location-banner .icon svg{ width:22px; height:22px; }
+.location-banner .loc-title{
+  display:block;
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:1rem;
+}
+.location-banner .loc-coords{
+  display:block;
+  font-size:.85rem;
+  font-weight:600;
+  letter-spacing:.3px;
+  margin-top:2px;
+  opacity:.85;
+}
+
+/* ==========================================================================
+   LAYOUT: FOOTER
+   ========================================================================== */
+footer{
+  text-align:center;
+  padding:28px 20px;
+  background:var(--panel);
+  color:#cabe95;
+  font-size:.82rem;
+}
+footer .credit{
+  margin-top:14px;
+  font-size:.82rem;
+  color:#cabe95;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+
+/* ---------- Portfolio credit — styled as a real gold BUTTON ----------
+   Requirement #6: the "Rudra Tiwari" link must look like a clearly
+   clickable button, not plain text. It gets: padding, rounded
+   corners, a gold background, and a hover effect (brighten + lift). */
+.credit-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--gold-gradient);      /* gold background            */
+  color:var(--on-primary);
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:.8rem;
+  letter-spacing:.2px;
+  padding:8px 16px;                     /* comfortable click padding  */
+  border-radius:999px;                  /* fully rounded corners      */
+  text-decoration:none;
+  box-shadow:0 4px 14px rgba(var(--primary-rgb),.4);
+  transition:filter .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.credit-btn:hover{
+  filter:brightness(1.1);               /* hover effect: brighten     */
+  transform:translateY(-2px) scale(1.03); /* hover effect: slight lift */
+  box-shadow:0 8px 20px rgba(var(--primary-rgb),.55);
+}
+.credit-btn svg{ width:14px; height:14px; }
+
+footer .copyright-warning{
+  margin-top:10px;
+  font-size:.74rem;
+  font-weight:600;
+  color:var(--primary);
+  max-width:520px;
+  margin-left:auto;
+  margin-right:auto;
+  line-height:1.6;
+}
+
+/* ==========================================================================
+   ACCESSIBILITY & RESPONSIVE
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; scroll-behavior:auto !important; }
+}
+
+/* Mobile-first tweaks for small phone widths */
+@media (max-width:480px){
+  .brand span.brand-text{ font-size:.95rem; }
+  .lang-opt{ font-size:.68rem; padding:5px 9px; }
+  .call-chip{ font-size:.8rem; padding:8px 12px; }
+  .location-banner{ flex-direction:column; text-align:center; }
+  .hero{ padding:48px 16px 56px; }
+  .services{ padding:48px 16px 32px; }
+  .contact{ padding:48px 16px; }
+}

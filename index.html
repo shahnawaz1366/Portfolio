@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Asad Mobile &amp; Online Work | Seva Kendra</title>
+<meta name="description" content="Aadhar, PAN, Voter ID, government yojna forms, ticket booking, money transfer aur bahut kuch — ek hi jagah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- All colors for this page live in asad.css, as CSS variables
+     (--bg, --text, --primary, --secondary, --card). This file just
+     uses class names — it never hard-codes a color itself. -->
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<!--
+  COLOR THEME: "Classic Gold"
+  ----------------------------------------------------------------
+  Light mode  = warm ivory background + charcoal text + gold accents.
+  Dark mode   = near-black background + soft white text + the same
+                gold accents (so the brand color never changes).
+
+  Dark/light mode itself is handled ENTIRELY by asad.css via
+  `@media (prefers-color-scheme: dark)` — the browser/OS setting
+  switches the theme automatically. There is no manual toggle and
+  no JavaScript involved anywhere on this page.
+
+  The hidden checkbox below only powers the Hindi/English language
+  switch (a separate, CSS-only checkbox-hack toggle) — it must stay
+  before .site so the ~ sibling selectors in the CSS can reach it.
+-->
+<input type="checkbox" id="lang-toggle" class="a11y-hidden" aria-label="Toggle English language">
+
+<div class="site">
+
+<!-- TOP BAR: sticky strip with the brand mark, language switch, and a gold "Call Now" chip -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">A</span>
+      <span class="brand-text">ASAD MOBILE</span>
+    </div>
+    <div class="controls">
+      <label class="lang-toggle" for="lang-toggle">
+        <span class="lang-opt lang-hi">हिं</span>
+        <span class="lang-opt lang-en">EN</span>
+        <span class="lang-thumb"></span>
+      </label>
+    </div>
+    <a class="call-chip" href="tel:+919115262615">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span class="t-hi">अभी कॉल करें</span><span class="t-en">Call Now</span>
+    </a>
+  </div>
+</div>
+
+<!-- HERO: main intro banner. Uses a deep "panel" background (near-black in
+     both themes) so the gold headline, buttons, and divider stand out. -->
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow"><span class="t-hi">आपका लोकल सेवा केंद्र</span><span class="t-en">Your Local Service Center</span></span>
+    <h1>ASAD <span>MOBILE</span></h1>
+    <p class="hero-sub">AND ONLINE WORK</p>
+    <p class="hero-tagline"><span class="t-hi">आधार से लेकर हवाई टिकट तक — हर ज़रूरी सरकारी और ऑनलाइन काम, एक ही जगह, भरोसे के साथ।</span><span class="t-en">From Aadhar to flight tickets — every essential government and online task, in one place, with trust.</span></p>
+
+    <!-- BUTTONS: .btn-primary = solid gold gradient (main call to action),
+         .btn-ghost = outlined, .btn-map = soft gold outline. See asad.css
+         for the "BUTTONS" section, which explains the gradient + hover. -->
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="tel:+919115262615">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="t-hi">Asad को कॉल करें</span><span class="t-en">Call Asad Now</span>
+      </a>
+      <a class="btn btn-ghost" href="#services">
+        <span class="t-hi">सेवाएं देखें</span><span class="t-en">View Services</span>
+      </a>
+      <a class="btn btn-map" href="https://www.google.com/maps?q=27.938435,80.784434" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span class="t-hi">लोकेशन देखें</span><span class="t-en">View Our Location</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- SERVICES: grouped into categories. Each little service box is a
+     "ticket" card that uses --card as its background, so it's white
+     in light mode and dark grey in dark mode automatically. -->
+<section class="services" id="services">
+  <div class="section-head">
+    <h2><span class="t-hi">हमारी सेवाएं</span><span class="t-en">Our Services</span></h2>
+    <p><span class="t-hi">पहचान पत्र, सरकारी योजनाएं, टिकट बुकिंग और बैंकिंग — सब कुछ एक छत के नीचे।</span><span class="t-en">Identity documents, government schemes, ticket booking and banking — all under one roof.</span></p>
+  </div>
+
+  <div class="container">
+
+    <div class="category">
+      <div class="category-head">
+        <div class="category-icon">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h6M14 14h4"/></svg>
+        </div>
+        <div>
+          <h3><span class="t-hi">पहचान व दस्तावेज़</span><span class="t-en">Identity &amp; Documents</span></h3>
+        </div>
+      </div>
+      <div class="ticket-grid">
+        <div class="ticket"><span class="num">01</span><span class="label t-hi">आधार कार्ड</span><span class="label t-en">Aadhar Card</span></div>
+        <div class="ticket"><span class="num">02</span><span class="label t-hi">आधार अपडेट</span><span class="label t-en">Aadhar Update</span></div>
+        <div class="ticket"><span class="num">03</span><span class="label t-hi">पैन कार्ड</span><span class="label t-en">PAN Card</span></div>
+        <div class="ticket"><span class="num">04</span><span class="label t-hi">वोटर आईडी</span><span class="label t-en">Voter ID</span></div>
+        <div class="ticket"><span class="num">05</span><span class="label t-hi">आयुष्मान कार्ड</span><span class="label t-en">Ayushman Card</span></div>
+        <div class="ticket"><span class="num">06</span><span class="label t-hi">राशन कार्ड</span><span class="label t-en">Ration Card</span></div>
+        <div class="ticket"><span class="num">07</span><span class="label t-hi">ई-श्रम कार्ड</span><span class="label t-en">E-Shram Card</span></div>
+        <div class="ticket"><span class="num">08</span><span class="label t-hi">आभा कार्ड</span><span class="label t-en">ABHA Card</span></div>
+        <div class="ticket"><span class="num">09</span><span class="label t-hi">अपार आईडी</span><span class="label t-en">Aapaar ID</span></div>
+        <div class="ticket"><span class="num">10</span><span class="label t-hi">ड्राइविंग लाइसेंस</span><span class="label t-en">Driving License</span></div>
+        <div class="ticket"><span class="num">11</span><span class="label t-hi">पासपोर्ट</span><span class="label t-en">Passport</span></div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="category-head">
+        <div class="category-icon">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 21V10M20 21V10M2 10l10-6 10 6M6 10v11M10 10v11M14 10v11M18 10v11"/></svg>
+        </div>
+        <div>
+          <h3><span class="t-hi">सरकारी योजनाएं</span><span class="t-en">Government Schemes</span></h3>
+        </div>
+      </div>
+      <div class="ticket-grid">
+        <div class="ticket"><span class="num">12</span><span class="label t-hi">आवास योजना</span><span class="label t-en">Awass Yojna</span></div>
+        <div class="ticket"><span class="num">13</span><span class="label t-hi">विधवा पेंशन</span><span class="label t-en">Vidhwa Pension</span></div>
+        <div class="ticket"><span class="num">14</span><span class="label t-hi">श्रमिक पंजीकरण</span><span class="label t-en">Labour Registration</span></div>
+        <div class="ticket"><span class="num">15</span><span class="label t-hi">वृद्धावस्था पेंशन</span><span class="label t-en">Old Age Pension</span></div>
+        <div class="ticket"><span class="num">16</span><span class="label t-hi">छात्रवृत्ति फॉर्म</span><span class="label t-en">Scholarship Form</span></div>
+        <div class="ticket"><span class="num">17</span><span class="label t-hi">आय जाति निवास प्रमाण पत्र</span><span class="label t-en">Aay Jati Niwas</span></div>
+        <div class="ticket"><span class="num">18</span><span class="label t-hi">सरकारी नौकरी आवेदन</span><span class="label t-en">Govt. Job Application</span></div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="category-head">
+        <div class="category-icon">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19.5L12 2l9.5 17.5a1 1 0 0 1-.88 1.5H3.38a1 1 0 0 1-.88-1.5z"/><path d="M12 2v13"/></svg>
+        </div>
+        <div>
+          <h3><span class="t-hi">यात्रा बुकिंग</span><span class="t-en">Travel Booking</span></h3>
+        </div>
+      </div>
+      <div class="ticket-grid">
+        <div class="ticket"><span class="num">19</span><span class="label t-hi">फ्लाइट टिकट बुकिंग</span><span class="label t-en">Flight Ticket Booking</span></div>
+        <div class="ticket"><span class="num">20</span><span class="label t-hi">रेलवे टिकट</span><span class="label t-en">Railway Ticket</span></div>
+        <div class="ticket"><span class="num">21</span><span class="label t-hi">बस टिकट</span><span class="label t-en">Bus Ticket</span></div>
+        <div class="ticket"><span class="num">22</span><span class="label t-hi">होटल बुकिंग</span><span class="label t-en">Hotel Booking</span></div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="category-head">
+        <div class="category-icon">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20"/><circle cx="17" cy="15" r="1.5"/></svg>
+        </div>
+        <div>
+          <h3><span class="t-hi">बैंकिंग व बिल भुगतान</span><span class="t-en">Banking &amp; Bill Payments</span></h3>
+        </div>
+      </div>
+      <div class="ticket-grid">
+        <div class="ticket"><span class="num">23</span><span class="label t-hi">मनी ट्रांसफर</span><span class="label t-en">Money Transfer</span></div>
+        <div class="ticket"><span class="num">24</span><span class="label t-hi">एईपीएस सेवाएं</span><span class="label t-en">AEPS Services</span></div>
+        <div class="ticket"><span class="num">25</span><span class="label t-hi">नकद निकासी</span><span class="label t-en">Cash Withdrawal</span></div>
+        <div class="ticket"><span class="num">26</span><span class="label t-hi">बिजली बिल</span><span class="label t-en">Electric Bill</span></div>
+        <div class="ticket"><span class="num">27</span><span class="label t-hi">ट्रैफिक चालान</span><span class="label t-en">Traffic Challan</span></div>
+      </div>
+    </div>
+
+    <div class="category">
+      <div class="category-head">
+        <div class="category-icon">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </div>
+        <div>
+          <h3><span class="t-hi">प्रिंट, फोटो व मोबाइल सेवाएं</span><span class="t-en">Print, Photo &amp; Mobile Repair</span></h3>
+        </div>
+      </div>
+      <div class="ticket-grid">
+        <div class="ticket"><span class="num">28</span><span class="label t-hi">लेमिनेशन</span><span class="label t-en">Lamination</span></div>
+        <div class="ticket"><span class="num">29</span><span class="label t-hi">ऑनलाइन फॉर्म</span><span class="label t-en">Online Form</span></div>
+        <div class="ticket"><span class="num">30</span><span class="label t-hi">पासपोर्ट साइज फोटो</span><span class="label t-en">Passport Size Photo</span></div>
+        <div class="ticket"><span class="num">31</span><span class="label t-hi">फोटो प्रिंटिंग</span><span class="label t-en">Photo Printing</span></div>
+        <div class="ticket"><span class="num">32</span><span class="label t-hi">मोबाइल रिपेयरिंग</span><span class="label t-en">Mobile Repairing</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT: phone cards + a location/map banner, all in gold accents on
+     a near-black panel background. -->
+<section class="contact" id="contact">
+  <h2><span class="t-hi">संपर्क करें</span><span class="t-en">Contact Us</span></h2>
+  <p class="lead"><span class="t-hi">कॉल करें और अपना काम आज ही शुरू करवाएं</span><span class="t-en">Call us and get your work started today</span></p>
+  <div class="contact-cards">
+    <a class="contact-card" href="tel:+919115262615">
+      <span class="icon">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </span>
+      <span>
+        <span class="name">Asad</span>
+        <span class="number">9115262615</span>
+      </span>
+    </a>
+    <a class="contact-card" href="tel:+917267930306">
+      <span class="icon">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </span>
+      <span>
+        <span class="name">Faizan</span>
+        <span class="number">7267930306</span>
+      </span>
+    </a>
+  </div>
+
+  <a class="location-banner" href="https://www.google.com/maps?q=27.938435,80.784434" target="_blank" rel="noopener noreferrer">
+    <span class="icon">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    </span>
+    <span>
+      <span class="loc-title"><span class="t-hi">हमारी दुकान का लोकेशन देखें</span><span class="t-en">View Our Shop Location</span></span>
+      <span class="loc-coords">27.938435, 80.784434</span>
+    </span>
+  </a>
+</section>
+
+<!-- FOOTER: copyright line + the developer credit button + copyright warning -->
+<footer>
+  &copy; <span class="t-hi">आसद मोबाइल एंड ऑनलाइन वर्क. सर्वाधिकार सुरक्षित.</span><span class="t-en">Asad Mobile &amp; Online Work. All rights reserved.</span>
+
+  <!--
+    Portfolio credit — styled as a real gold BUTTON via class="credit-btn"
+    (see the "Portfolio credit" section in asad.css): gold background,
+    rounded pill shape, comfortable padding, and a hover effect that
+    brightens the gold and lifts the button slightly. This makes it
+    obvious the name is a clickable link, not plain footer text.
+  -->
+  <div class="credit">
+    <span class="t-hi">वेबसाइट डिज़ाइन व डेवलप की गई</span><span class="t-en">Website designed &amp; developed by</span>
+    <a class="credit-btn" href="https://rudratiwari0.github.io/Personal-Portfolio/" target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+      Rudra Tiwari
+    </a>
+  </div>
+
+  <div class="copyright-warning">
+    ⚠️ <span class="t-hi">डिज़ाइन व कोड कॉपीराइट रुद्र तिवारी. इस वेबसाइट के डिज़ाइन या कोड की अनधिकृत नकल, पुनरुत्पादन या पुन: उपयोग सख्त वर्जित है.</span><span class="t-en">Design &amp; code copyright © Rudra Tiwari. Unauthorized copying, reproduction, or reuse of this website's design or code is strictly prohibited.</span>
+  </div>
+</footer>
+
+</div><!-- /.site -->
+
+</body>
+</html>
